@@ -5,13 +5,13 @@ on:
     branches: [ main ]
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: XcodeGen
         run: brew install xcodegen
       - name: Build unsigned ipa
-        run: ./build_ipa.sh
+        run: chmod +x build_ipa.sh && ./build_ipa.sh
       - uses: actions/upload-artifact@v4
         with:
           name: HajiruiIOS-ipa
